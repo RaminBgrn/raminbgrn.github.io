@@ -138,12 +138,21 @@
       }
       @media (min-width: 1024px) {
         body { overflow: hidden; }
-        .stage { height: min(880px, calc(100dvh - 118px)); min-height: 600px; }
+        .stage { height: min(880px, calc(100dvh - 170px)); min-height: 600px; }
       }
       .page-foot {
         margin-top: 16px; text-align: center;
         color: var(--mut); font-size: 12.5px; font-weight: 500;
       }
+
+      /* ---------- visitor counter badge ---------- */
+      .visit-badge {
+        position: fixed; z-index: 60;
+        inset-inline-end: 14px;
+        bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        opacity: 0.38; pointer-events: none; line-height: 0;
+      }
+      .visit-badge img { height: 15px; width: auto; display: block; }
 
       /* ---------- rail nav ---------- */
       .rail {
@@ -159,12 +168,6 @@
         box-shadow: var(--shadow), 0 0 0 5px rgba(61, 220, 78, 0.07);
         outline: 1px solid rgba(61, 220, 78, 0.28); outline-offset: 4px;
       }
-      .rail .burger {
-        display: grid; place-items: center; width: 44px; height: 44px;
-        border: 0; border-radius: 50%; background: transparent; color: var(--ink);
-        border-bottom: 1px solid var(--line); border-radius: 0; padding-bottom: 8px; margin-bottom: 6px;
-      }
-      .rail .burger svg { width: 22px; height: 22px; }
       .rail-links { display: flex; flex-direction: column; align-items: center; gap: 2px; }
       .rail a {
         display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -261,8 +264,7 @@
         -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25);
         border: 1px solid var(--line); border-radius: 24px;
         box-shadow: var(--shadow);
-        padding: clamp(26px, 4vw, 48px);
-        padding-top: 60px;
+        padding: 20px;
         min-width: 0;
         transform-style: preserve-3d;
       }
@@ -277,8 +279,11 @@
       .panel section.sec-pre { opacity: 0; transition: none; }
       .panel section + section { margin-top: 56px; }
 
+      .top-bar {
+        width: 100%; display: flex; justify-content: flex-end;
+        margin-bottom: 12px;
+      }
       .lang-toggle {
-        position: absolute; top: 16px; inset-inline-end: 18px; z-index: 30;
         display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px;
         background: var(--card-2);
       }
@@ -638,7 +643,6 @@
           position: static; transform: none; width: fit-content; max-width: 100%;
           flex-direction: row; margin: 0 auto; padding: 7px 12px; gap: 6px;
         }
-        .rail .burger { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; width: 40px; height: 40px; }
         .rail-links { flex-direction: row; }
         .rail a { width: auto; padding: 8px 8px; }
         .rail a span { display: none; }
@@ -647,7 +651,6 @@
         .rail .theme-btn { border-top: 0; padding-top: 0; margin-top: 0; width: 40px; height: 40px; }
         .profile { max-width: 470px; width: 100%; margin: 0 auto; }
         .photo { min-height: 0; flex: none; height: 400px; }
-        .panel { padding-top: 58px; }
       }
       @media (max-width: 760px) {
         .about-grid, .svc-grid, .res-grid, .proj-grid, .art-grid, .c-cards, .form-grid, .know-list { grid-template-columns: 1fr; }
@@ -674,13 +677,16 @@
     <div id="cursor" aria-hidden="true"></div>
 
     <div class="stage-wrap">
+      <div class="top-bar">
+        <div class="lang-toggle" role="group" aria-label="Language / زبان">
+          <button type="button" id="btn-fa" aria-pressed="true">فارسی</button>
+          <button type="button" id="btn-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
       <div class="stage" id="stage">
 
         <!-- rail nav -->
         <nav class="rail" aria-label="Sections">
-          <button class="burger" id="burger" type="button" aria-label="Menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
-          </button>
           <div class="rail-links">
             <a href="#about" data-nav="about" class="active">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.9-6 7.5-6s6.7 2.1 7.5 6"/></svg>
@@ -746,11 +752,6 @@
 
         <!-- content panel -->
         <main class="panel" id="panel">
-          <div class="lang-toggle" role="group" aria-label="Language / زبان">
-            <button type="button" id="btn-fa" aria-pressed="true">فارسی</button>
-            <button type="button" id="btn-en" aria-pressed="false">EN</button>
-          </div>
-
           <!-- ABOUT -->
           <section id="about">
             <h2 class="sec-title rv" data-i18n-html="about.title"><span class="init">د</span>رباره من</h2>
@@ -1217,6 +1218,11 @@
       <footer class="page-foot"><span data-i18n="footer.copy">© ۲۰۲۶ رامین باقریان</span></footer>
     </div>
 
+    <!-- visitor counter (visitor-badge.laobi.icu) -->
+    <div class="visit-badge" aria-hidden="true">
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=rammin.ir" alt="" width="72" height="20" />
+    </div>
+
     <!-- sidebar drawer -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
     <aside class="drawer" id="drawer" aria-label="Sidebar" hidden>
@@ -1516,7 +1522,6 @@
         drawerOverlay.classList.toggle("open", open);
         drawerClose.classList.toggle("show", open);
       }
-      document.getElementById("burger").addEventListener("click", function () { setDrawer(true); });
       drawerClose.addEventListener("click", function () { setDrawer(false); });
       drawerOverlay.addEventListener("click", function () { setDrawer(false); });
       document.addEventListener("keydown", function (ev) {
