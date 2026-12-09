@@ -19,7 +19,6 @@
         --panel: #26262b;
         --glass: rgba(255, 255, 255, 0.04);
         --rail-bg: rgba(20, 22, 26, 0.55);
-        --drawer-bg: #1a1c20;
         --vig: rgba(0, 0, 0, 0.55);
         --card: #2c2c31;
         --card-2: #232329;
@@ -42,7 +41,6 @@
         --panel: #ffffff;
         --glass: rgba(255, 255, 255, 0.55);
         --rail-bg: rgba(255, 255, 255, 0.55);
-        --drawer-bg: #f7f8f6;
         --vig: rgba(30, 40, 30, 0.14);
         --card: #f4f6f3;
         --card-2: #ecefec;
@@ -308,21 +306,20 @@
          stays one continuous word, the letter is centred in the circle.
          Gradient runs top-start -> bottom-end, mirrored by direction:
          LTR = top-left -> bottom-right, RTL = top-right -> bottom-left */
-      .sec-title::before, .sub-title::before, .drawer-title::before {
+      .sec-title::before, .sub-title::before {
         content: ""; position: absolute; z-index: -1;
         border-radius: 50%; pointer-events: none;
         transform: translateY(-50%);
       }
-      html[dir="ltr"] .sec-title::before, html[dir="ltr"] .sub-title::before, html[dir="ltr"] .drawer-title::before {
+      html[dir="ltr"] .sec-title::before, html[dir="ltr"] .sub-title::before {
         background: linear-gradient(to bottom right, rgba(61, 220, 78, 0.52) 0%, rgba(61, 220, 78, 0.3) 34%, rgba(61, 220, 78, 0.12) 62%, transparent 88%);
       }
-      html[dir="rtl"] .sec-title::before, html[dir="rtl"] .sub-title::before, html[dir="rtl"] .drawer-title::before {
+      html[dir="rtl"] .sec-title::before, html[dir="rtl"] .sub-title::before {
         background: linear-gradient(to bottom left, rgba(61, 220, 78, 0.52) 0%, rgba(61, 220, 78, 0.3) 34%, rgba(61, 220, 78, 0.12) 62%, transparent 88%);
       }
       .sec-title::before { width: 31px; height: 31px; top: 17px; inset-inline-start: -8px; }
       .sub-title::before { width: 28px; height: 28px; top: 14px; inset-inline-start: -7px; }
-      .drawer-title::before { width: 24px; height: 24px; top: 13px; inset-inline-start: -6px; }
-      .sec-title .init, .sub-title .init, .drawer-title .init { font-weight: 800; }
+      .sec-title .init, .sub-title .init { font-weight: 800; }
 
       /* reveal animation */
       .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; transition-delay: var(--d, 0s); }
@@ -580,58 +577,6 @@
       }
       .panel-foot a { font-weight: 700; color: var(--ink-2); text-decoration: none; padding: 6px 2px; }
       .panel-foot a:hover { color: var(--accent); }
-
-      /* ---------- sidebar drawer ---------- */
-      .drawer-overlay {
-        position: fixed; inset: 0; z-index: 900;
-        background: rgba(0, 0, 0, 0.55);
-        opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s;
-      }
-      .drawer-overlay.open { opacity: 1; visibility: visible; }
-      .drawer {
-        position: fixed; top: 0; bottom: 0; z-index: 950;
-        width: 225px; max-width: 84vw;
-        background: var(--drawer-bg); border-inline-end: 1px solid var(--line);
-        padding: 22px 20px; overflow-y: auto;
-        transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.3, 1);
-      }
-      .drawer[hidden] { display: none; }
-      html[dir="ltr"] .drawer { left: 0; transform: translateX(-106%); }
-      html[dir="rtl"] .drawer { right: 0; transform: translateX(106%); }
-      .drawer.open { transform: none; }
-      .drawer-close {
-        display: grid; place-items: center;
-        width: 38px; height: 38px; border-radius: 10px;
-        margin: 0 0 14px; margin-inline-start: auto;
-        background: var(--input); color: var(--ink);
-        border: 1px solid var(--line); font-size: 15px; line-height: 1;
-        transition: color 0.2s ease, border-color 0.2s ease;
-      }
-      .drawer-close:hover { color: var(--accent); border-color: rgba(61, 220, 78, 0.55); }
-      .drawer-search { position: relative; margin-bottom: 26px; }
-      .drawer-search svg {
-        position: absolute; top: 50%; inset-inline-start: 11px; transform: translateY(-50%);
-        width: 16px; height: 16px; color: var(--mut); pointer-events: none;
-      }
-      .drawer-search input {
-        width: 100%; background: var(--input); border: 1px solid var(--line); border-radius: 9px;
-        color: var(--ink); font: inherit; font-size: 13.5px;
-        padding: 9px 12px; padding-inline-start: 34px; min-height: 42px; outline: none;
-        transition: border-color 0.2s ease;
-      }
-      .drawer-search input:focus { border-color: var(--accent); }
-      .drawer-title {
-        position: relative; z-index: 0;
-        margin: 0 0 8px; font-size: 16.5px; font-weight: 700; line-height: 1.6;
-      }
-      .drawer-posts { list-style: none; margin: 0; padding: 0; }
-      .drawer-posts li { border-bottom: 1px solid var(--line); }
-      .drawer-posts a {
-        display: block; padding: 11px 2px; text-decoration: none;
-        color: var(--ink-2); font-size: 13.5px; font-weight: 600; line-height: 1.7;
-        transition: color 0.2s ease;
-      }
-      .drawer-posts a:hover { color: var(--accent); }
 
       /* ---------- responsive ---------- */
       @media (max-width: 1100px) {
@@ -1224,22 +1169,6 @@
       <img src="https://visitor-badge.laobi.icu/badge?page_id=rammin.ir" alt="" width="72" height="20" />
     </div>
 
-    <!-- sidebar drawer -->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-    <aside class="drawer" id="drawer" aria-label="Sidebar" hidden>
-      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">✕</button>
-      <div class="drawer-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="drawerSearch" type="search" data-i18n-ph="drawer.search" placeholder="جستجو…" />
-      </div>
-      <h3 class="drawer-title" data-i18n-html="drawer.recent"><span class="init">ن</span>وشته‌های اخیر</h3>
-      <ul class="drawer-posts" id="drawerPosts">
-        <li><a href="https://virgool.ir/@ramin.bagheriian/multi-type-return-functions-record-%D8%AF%D8%B1-%D8%AF%D8%A7%D8%B1%D8%AA-3-drmuya6tqwro" target="_blank" rel="noopener" data-i18n="a1.t">Multi-type return functions / Record در دارت 3</a></li>
-        <li><a href="https://virgool.ir/flutter-community/%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA%DB%8C-%DA%A9%D9%88%D8%AA%D8%A7%D9%87-%D8%AF%D8%B1-%D9%85%D9%88%D8%B1%D8%AF-isolate-%D9%88-multi-thread-%D8%AF%D8%B1-%D9%81%D9%84%D8%A7%D8%AA%D8%B1-orrzxmyf6ykb" target="_blank" rel="noopener" data-i18n="a2.t">توضیحاتی کوتاه در مورد Isolate و Multi-Thread در فلاتر</a></li>
-        <li><a href="https://virgool.ir/@ramin.bagheriian/%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA%DB%8C-%D8%AF%D8%B1-%D9%85%D9%88%D8%B1%D8%AF-microframework-getx-%D8%AF%D8%B1-%D9%81%D9%84%D8%A7%D8%AA%D8%B1-hzyezjywhzgx" target="_blank" rel="noopener" data-i18n="a3.t">توضیحاتی در مورد Microframework GetX در فلاتر</a></li>
-      </ul>
-    </aside>
-
     <script>
       var I18N = {
         fa: {
@@ -1318,9 +1247,7 @@
           "form.name": "نام کامل", "form.email": "ایمیل شما", "form.msg": "پیام شما",
           "form.send": "ارسال پیام",
           "form.note": "با زدن دکمه ارسال، برنامه ایمیل شما با متن آماده باز می‌شود.",
-          "footer.copy": "© ۲۰۲۶ رامین باقریان", "footer.top": "بازگشت به بالا",
-          "drawer.recent": "<span class=\"init\">ن</span>وشته‌های اخیر",
-          "drawer.search": "جستجو…"
+          "footer.copy": "© ۲۰۲۶ رامین باقریان", "footer.top": "بازگشت به بالا"
         },
         en: {
           "nav.about": "ABOUT", "nav.resume": "RESUME", "nav.works": "PROJECTS", "nav.blog": "ARTICLES", "nav.contact": "CONTACT",
@@ -1398,9 +1325,7 @@
           "form.name": "Full Name", "form.email": "Your Email", "form.msg": "Your Message",
           "form.send": "SEND MESSAGE",
           "form.note": "Pressing send opens your email app with the message ready to go.",
-          "footer.copy": "© 2026 Ramin Bagherian", "footer.top": "Back to top",
-          "drawer.recent": "<span class=\"init\">R</span>ecent Posts",
-          "drawer.search": "Search…"
+          "footer.copy": "© 2026 Ramin Bagherian", "footer.top": "Back to top"
         }
       };
 
@@ -1477,10 +1402,6 @@
           var k = el.getAttribute("data-i18n-html");
           if (dict[k] != null) el.innerHTML = dict[k];
         });
-        document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
-          var k = el.getAttribute("data-i18n-ph");
-          if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
-        });
         document.querySelectorAll(".count.done").forEach(function (el) {
           el.textContent = fmtNum(+el.getAttribute("data-count"));
         });
@@ -1501,43 +1422,6 @@
       document.getElementById("themeBtn").addEventListener("click", function () {
         var html = document.documentElement;
         html.setAttribute("data-theme", html.getAttribute("data-theme") === "light" ? "dark" : "light");
-      });
-
-      /* ---------- sidebar drawer ---------- */
-      var drawer = document.getElementById("drawer");
-      var drawerOverlay = document.getElementById("drawerOverlay");
-      var drawerClose = document.getElementById("drawerClose");
-      var drawerHideTimer = null;
-      function setDrawer(open) {
-        if (open) {
-          if (drawerHideTimer) { clearTimeout(drawerHideTimer); drawerHideTimer = null; }
-          drawer.hidden = false;
-          void drawer.offsetWidth;
-          drawer.classList.add("open");
-        } else {
-          drawer.classList.remove("open");
-          if (!drawer.hidden) {
-            drawerHideTimer = setTimeout(function () { drawer.hidden = true; }, 420);
-          }
-        }
-        drawerOverlay.classList.toggle("open", open);
-        drawerClose.classList.toggle("show", open);
-      }
-      drawerClose.addEventListener("click", function () { setDrawer(false); });
-      drawerOverlay.addEventListener("click", function () { setDrawer(false); });
-      document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") setDrawer(false);
-      });
-      document.getElementById("drawerSearch").addEventListener("input", function (ev) {
-        var q = ev.target.value.trim().toLowerCase();
-        document.querySelectorAll("#drawerPosts li").forEach(function (li) {
-          li.style.display = !q || li.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
-        });
-      });
-
-      /* ---------- nav + close drawer ---------- */
-      document.querySelectorAll(".rail a, .profile-actions a[href^='#']").forEach(function (a) {
-        a.addEventListener("click", function () { setDrawer(false); });
       });
 
       /* ---------- initial hash: jump the panel to the target section (no scroll animation) ---------- */
